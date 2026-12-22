@@ -16,8 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/start.css?v=20261222c">
-  <script src="assets/js/start.js?v=20261222b" defer></script>
+  <link rel="stylesheet" href="assets/css/start.css?v=20261222d">
+  <script defer src="assets/js/office.js"></script>
+  <script src="assets/js/start.js?v=20261222d" defer></script>
 </head>
 <body id="top">
 <header>
@@ -43,8 +44,7 @@
       <img src="assets/images/for-hero-1280.webp" srcset="assets/images/for-hero-1280.webp 1280w, assets/images/for-hero-2560.webp 2560w" sizes="(max-width: 860px) 94vw, 48vw" width="1280" height="783" alt="Команда Dомиан у жилого комплекса" fetchpriority="high">
       <figcaption class="facts">
         <span><b>70+</b> офисов сети</span>
-        <span><a class="rate" href="#royalty" aria-describedby="royalty">Роялти 2%*<small>Условия ставки ↓</small></a></span>
-        <span><a href="#figures"><b>84 млн ₽+</b> оборот лидера за 11 месяцев ↓</a></span>
+        <span><a href="#figures"><b>Более 84 млн ₽</b> оборот лидера за 11 месяцев</a></span>
       </figcaption>
     </figure>
   </section>
@@ -55,7 +55,7 @@
         <p class="label">Результаты франшизных офисов</p>
         <h2>Оборот лидера</h2>
         <div aria-live="polite">
-          <strong id="leader">84 млн ₽+</strong>
+          <strong id="leader">Более 84 млн ₽</strong>
           <p id="period">Комиссионный оборот за январь–ноябрь 2026 года</p>
         </div>
         <a class="btn " href="#contact" data-request>Рассчитать экономику моего офиса</a>
@@ -80,22 +80,8 @@
   <section class="wrap split" id="growth">
     <div>
       <p class="label">Один офис · январь — ноябрь 2026</p>
-      <h2>Около 250 000 ₽ оборота в день</h2>
-      <p>Средний результат офиса-лидера за 334 календарных дня. Выберите месяц, чтобы увидеть комиссионный оборот с начала года.</p>
-      <div class="history" aria-label="Накопительный оборот офиса по месяцам, млн рублей">
-        <button style="--ratio:0.039" aria-label="Январь · 3,3 млн ₽" aria-pressed="false"><i></i>Янв</button>
-        <button style="--ratio:0.111" aria-label="Февраль · 9,3 млн ₽" aria-pressed="false"><i></i>Фев</button>
-        <button style="--ratio:0.212" aria-label="Март · 17,8 млн ₽" aria-pressed="false"><i></i>Мар</button>
-        <button style="--ratio:0.295" aria-label="Апрель · 24,8 млн ₽" aria-pressed="false"><i></i>Апр</button>
-        <button style="--ratio:0.402" aria-label="Май · 33,8 млн ₽" aria-pressed="false"><i></i>Май</button>
-        <button style="--ratio:0.528" aria-label="Июнь · 44,4 млн ₽" aria-pressed="false"><i></i>Июн</button>
-        <button style="--ratio:0.603" aria-label="Июль · 50,7 млн ₽" aria-pressed="false"><i></i>Июл</button>
-        <button style="--ratio:0.678" aria-label="Август · 57 млн ₽" aria-pressed="false"><i></i>Авг</button>
-        <button style="--ratio:0.806" aria-label="Сентябрь · 67,8 млн ₽" aria-pressed="false"><i></i>Сен</button>
-        <button style="--ratio:0.91" aria-label="Октябрь · 76,5 млн ₽" aria-pressed="false"><i></i>Окт</button>
-        <button style="--ratio:1.0" aria-label="Ноябрь · 84 млн ₽+" aria-pressed="true"><i></i>Ноя</button>
-      </div>
-      <p id="month-total" aria-live="polite">Январь — ноябрь · 84 млн ₽+</p>
+      <h2 class="daily">≈ 250 000 ₽</h2>
+      <p>Средний комиссионный оборот офиса-лидера за день. В расчёте учтены все 334 календарных дня с января по ноябрь 2026 года.</p>
     </div>
     <div class="clock">
       <p class="label">Масштаб сети</p>
@@ -167,6 +153,24 @@
   <section class="wrap" id="support">
     <p class="label">Поддержка собственника</p>
     <h2>Вы развиваете бизнес. Инфраструктура уже работает.</h2>
+    <div class="assembly">
+      <figure id="construction" hidden>
+        <div class="iso" aria-hidden="true"></div>
+        <figcaption>
+          <strong id="stage">Восемь модулей для вашего офиса</strong>
+          <button type="button" id="replay">Повторить сборку</button>
+        </figcaption>
+      </figure>
+      <div>
+        <h3>Как устроена система Dомиан</h3>
+        <p>Восемь модулей помогают собственнику решать три задачи. На схеме каждой задаче соответствует свой этаж.</p>
+        <ol class="levels">
+          <li><b>Сделки и доход</b>CRM, новостройки, право и ипотека, партнёрские сервисы.</li>
+          <li><b>Управление офисом</b>Учёт сделок и выплат, связь с франшизным отделом.</li>
+          <li><b>Развитие команды</b>Найм, обучение агентов и брокер-туры.</li>
+        </ol>
+      </div>
+    </div>
     <div class="compare">
       <h3>Самостоятельно</h3><h3>С Dомиан</h3>
       <p>Выбрать CRM и настроить учёт</p><p>Собственная CRM, учёт сделок и выплат команде</p>
@@ -176,7 +180,7 @@
     <a class="link" href="#gallery">Посмотреть офисы сети ↓</a>
     <div class="split clients">
       <figure>
-        <img src="assets/images/for-market-960.webp" width="960" height="701" loading="lazy" alt="Специалисты Dомиан у жилого дома">
+        <img class="agents" src="assets/images/for-market-960.webp" width="960" height="701" loading="lazy" alt="Специалисты Dомиан у жилого дома">
         <figcaption>Работа на территории начинается со знания района и его объектов.</figcaption>
       </figure>
       <div>
@@ -193,23 +197,21 @@
       <p class="label">Внутри Dомиан</p>
       <h2>Где будет работать ваша команда?</h2>
       <p>Загляните в офисы сети. Посмотрите, как устроены переговорные, рабочие места агентов и зоны встречи клиентов.</p>
-      <div class="photos">
+      <div class="photos" id="office-photos">
         <a href="assets/images/office-shakhty-interior.webp"><img src="assets/images/office-shakhty-interior.webp" loading="lazy" decoding="async" alt="Холл офиса в Шахтах"></a>
         <a href="assets/images/office-shakhty-waiting-area.webp"><img src="assets/images/office-shakhty-waiting-area.webp" loading="lazy" decoding="async" alt="Зона ожидания в Шахтах"></a>
-        <a href="assets/images/office-shakhty-staircase.webp"><img src="assets/images/office-shakhty-staircase.webp" loading="lazy" decoding="async" alt="Фотографии команды на лестнице в Шахтах"></a>
-        <a href="assets/images/office-shakhty-facade-960.webp"><img src="assets/images/office-shakhty-facade-960.webp" loading="lazy" decoding="async" alt="Фасад офиса в Шахтах"></a>
-        <a href="assets/images/for-team-960.webp"><img src="assets/images/for-team-960.webp" loading="lazy" decoding="async" alt="Встреча на открытом воздухе"></a>
-        <a href="assets/images/start/reasons-1-960.webp"><img src="assets/images/start/reasons-1-960.webp" loading="lazy" decoding="async" alt="Зона приёма посетителей"></a>
         <a href="assets/images/start/guide-960.webp"><img src="assets/images/start/guide-960.webp" loading="lazy" decoding="async" alt="Переговорная с экраном для презентаций"></a>
         <a href="assets/images/meeting-v2.webp"><img src="assets/images/meeting-v2.webp" loading="lazy" decoding="async" alt="Переговорная"></a>
+        <a href="assets/images/start/reasons-2-960.webp"><img src="assets/images/start/reasons-2-960.webp" loading="lazy" decoding="async" alt="Кабинет для консультаций"></a>
+        <a href="assets/images/start/wall-02-960.webp"><img src="assets/images/start/wall-02-960.webp" loading="lazy" decoding="async" alt="Место для ожидания встречи"></a>
+        <a href="assets/images/office-shakhty-staircase.webp"><img src="assets/images/office-shakhty-staircase.webp" loading="lazy" decoding="async" alt="Фотографии команды на лестнице в Шахтах"></a>
+        <a href="assets/images/start/reasons-1-960.webp"><img src="assets/images/start/reasons-1-960.webp" loading="lazy" decoding="async" alt="Зона приёма посетителей"></a>
         <a href="assets/images/start/wall-08-960.webp"><img src="assets/images/start/wall-08-960.webp" loading="lazy" decoding="async" alt="Место встречи с клиентами"></a>
         <a href="assets/images/start/tile-1-960.webp"><img src="assets/images/start/tile-1-960.webp" loading="lazy" decoding="async" alt="Рабочий зал агентства"></a>
         <a href="assets/images/start/step-2-960.webp"><img src="assets/images/start/step-2-960.webp" loading="lazy" decoding="async" alt="Зона отдыха у стеклянной перегородки"></a>
-        <a href="assets/images/start/who-agent-960.webp"><img src="assets/images/start/who-agent-960.webp" loading="lazy" decoding="async" alt="Рабочие места агентов"></a>
-        <a href="assets/images/start/reasons-2-960.webp"><img src="assets/images/start/reasons-2-960.webp" loading="lazy" decoding="async" alt="Кабинет для консультаций"></a>
-        <a href="assets/images/start/wall-02-960.webp"><img src="assets/images/start/wall-02-960.webp" loading="lazy" decoding="async" alt="Место для ожидания встречи"></a>
         <a href="assets/images/start/wall-06-960.webp"><img src="assets/images/start/wall-06-960.webp" loading="lazy" decoding="async" alt="Рабочие столы команды"></a>
       </div>
+      <button id="more" class="link" hidden aria-controls="office-photos" aria-expanded="false">Ещё 6 фото ↓</button>
     </div>
   </section>
 
@@ -226,45 +228,6 @@
       </div>
       <div>
         <h3>Около месяца до открытия</h3>
-        <div id="construction">
-          <svg viewBox="0 0 660 290" role="img" aria-label="Офис Dомиан растёт, появляются сотрудники и открываются новые точки на карте города">
-            <defs>
-              <pattern id="windows" width="21" height="22" patternUnits="userSpaceOnUse"><rect width="13" height="15" fill="#404248"/></pattern>
-              <g id="tree"><path d="M0 0v-38" stroke="#eee" stroke-width="4"/><ellipse cy="-58" rx="18" ry="36" fill="#929d8a"/><path d="M0-27q25-32 0-67" fill="#657160"/></g>
-              <g id="pin"><path d="M0 0Q-35-43 0-44Q35-43 0 0" fill="#f3222a"/><circle cy="-29" r="7" fill="#fff"/></g>
-              <g id="employee"><path d="M-5-21l-2 21M5-21l3 21" stroke="#20252c" stroke-width="6"/><path d="M-11-18v-20q11-12 22 0v20" fill="currentColor"/><circle cy="-49" r="7" fill="#efb895"/><path d="M-7-49q-1-14 15-6v8l-5-6" fill="#282421"/></g>
-              <g id="storey">
-                <path d="M199 0h245v66H199z" fill="#ecebe4"/><path d="M444 0l44 16v50h-44z" fill="#a8a9a7"/>
-                <path d="M210 8h222v49H210z" fill="#6c8594"/>
-                <path d="M210 57l36-49h17l-36 49m105 0 36-49h31l-36 49" fill="#94acb6"/>
-                <path d="M265 8v49m55-49v49m55-49v49" stroke="#fff" stroke-width="5"/>
-                <path d="M194 0h250l49 16" fill="none" stroke="#fff" stroke-width="6"/>
-              </g>
-            </defs>
-            <path fill="url(#windows)" d="M3 250V132h60V88h63v66h42V67h62v183h192V111h78V67h67v89h31v-45h60v139"/>
-            <path d="M0 250h660" stroke="#78797c" stroke-width="4"/>
-            <g class="part" style="--delay:0s">
-              <path d="M199 156h245v93H199z" fill="#eeeae2"/><path d="M444 156l44 16v77h-44z" fill="#989c9e"/>
-              <path d="M211 175h72v67h-72zM359 175h72v67h-72z" fill="#bdd5e0"/>
-              <path d="M294 175h54v73h-54z" fill="#4a5965"/><path d="M321 175v73" stroke="#fff" stroke-width="3"/>
-            </g>
-            <g class="part" style="--delay:.45s"><use href="#storey" y="94"/></g>
-            <g class="part" style="--delay:.9s"><use href="#storey" y="31"/></g>
-            <g class="part" style="--delay:1.35s">
-              <path d="M191 127h253v43H191z" fill="#d20a11"/><path d="M444 127l50 16v43l-50-16" fill="#a0060b"/>
-              <text x="318" y="159" text-anchor="middle" fill="#fff" font-family="Golos Text, sans-serif" font-weight="800" font-size="31">DОМИАН</text>
-            </g>
-            <g class="part" style="--delay:1.65s"><use href="#tree" x="146" y="250"/><use href="#tree" x="529" y="250"/><use href="#tree" x="575" y="250"/></g>
-            <g class="part" style="--delay:2s"><use href="#employee" x="242" y="253" color="#d20a11"/></g>
-            <g class="part" style="--delay:2.25s"><use href="#employee" x="271" y="256" color="#374453"/><use href="#employee" x="377" y="254" color="#f4f3ef"/></g>
-            <g class="part" style="--delay:2.5s"><use href="#employee" x="410" y="251" color="#db121a"/></g>
-            <path class="route" d="M48 128Q72 16 179 56M494 58Q554 0 614 106" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>
-            <g class="part" style="--delay:3s"><use href="#pin" x="48" y="128"/></g>
-            <g class="part" style="--delay:3.4s"><use href="#pin" x="614" y="106"/></g>
-            <g class="car"><path d="M0 267v-13l18-6 10-13h36l13 13 14 4v15" fill="#ef2931"/><path d="M26 248l7-10h27l10 10" fill="#dce8f0"/><circle cx="18" cy="267" r="8" fill="#555"/><circle cx="73" cy="267" r="8" fill="#555"/></g>
-          </svg>
-          <button hidden>Повторить анимацию</button>
-        </div>
         <ol class="steps">
           <li>Знакомимся и считаем бюджет</li><li>Оцениваем территорию</li><li>Готовим помещение и документы</li><li>Собираем команду и подключаем сервисы</li><li>Открываем офис</li><li>Начинаем работать с клиентами</li>
         </ol>
@@ -294,13 +257,17 @@
         <h2>Следующий офис Dомиан может стать вашим.</h2>
         <p>Назовите город и расскажите, есть ли у вас команда. Обсудим расходы, найм и первые шаги.</p>
         <button class="btn" data-request hidden>Получить персональный расчёт</button>
-      </div>
-      <div>
         <h3>Посмотрите офис изнутри</h3>
         <p>На экскурсии вы увидите, как организована работа агентов и какие инструменты они используют. Обсудим условия запуска в вашем городе.</p>
         <button class="link" data-tour hidden>Записаться на экскурсию →</button>
         <a class="call" href="tel:+78633000004"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4C11 23 1 13 4 3Z"/></svg> Позвонить <span>+7 (863) 300-00-04</span></a>
       </div>
+          <figure class="final-illustration">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/images/system-building-960.webp">
+              <img src="assets/images/system-building-1448.webp" alt="Концептуальная иллюстрация трёхэтажного офиса Dомиан" width="1448" height="1086" loading="lazy" decoding="async">
+            </picture>
+          </figure>
     </div>
   </section>
 </main>
