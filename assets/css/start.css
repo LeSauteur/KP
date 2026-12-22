@@ -264,11 +264,6 @@ output { color: var(--red); min-height: 3em; font-size: 1.18em; overflow-wrap: a
 
 .facts .rate { margin-bottom: 0; text-decoration: none }
 .facts .rate small { color: var(--ink); margin-top: 6px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px }
-.photos a[href$="meeting-v2.webp"] { position: relative }
-.photos a[href$="meeting-v2.webp"]::after {
-  content: "ИИ-ретушь"; position: absolute; bottom: 8px; right: 8px;
-  color: white; background: #191a1de6; padding: 3px 7px; font-size: 13px;
-}
 @media (max-width: 860px) {
   .photos a:nth-child(5) { grid-column: span 4; grid-row: span 2 }
   .photos a:nth-child(12) { grid-row: span 1 }
