@@ -93,11 +93,6 @@ cite { display: block; margin-top: 8px; font-size: 15px }
 .shares span:first-child { padding-left: 0 }
 .shares b, .compare h3:nth-child(2) { color: var(--red) }
 .calc { background: var(--paper); padding: clamp(20px, 3vw, 48px); border-top: 4px solid var(--red) }
-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 15px; text-align: left }
-th, td { padding: 8px 4px; border-bottom: 1px solid var(--line) }
-tr > :last-child { text-align: right; font-weight: 650 }
-.selected { color: #a8070d; background: #ffe0db }
-.calc strong { display: block; margin-top: 18px; font-size: 1.15rem }
 label, output { display: block; font-weight: 550; margin: 18px 0 8px }
 input, textarea { padding: 12px; border: 1px solid #888; border-radius: 4px; width: 100%; background: white; font-size: 16px }
 .compare { display: grid; grid-template-columns: 1fr 1fr; margin-top: 34px }
@@ -166,7 +161,7 @@ dialog .btn, dialog small { margin-top: 10px }
   .shares b { font-size: 26px }
   .chart li { gap: 10px }
   .switch button { padding: 11px 9px }
-  .calc strong { font-size: 16px }
+
   .hero h1 { text-wrap: initial }
   dialog h2 { font-size: 24px }
 }
@@ -185,4 +180,97 @@ dialog .btn, dialog small { margin-top: 10px }
 @media (max-height: 450px) {
   header { position: static }
   :root { scroll-padding-top: 8px }
+}
+/* Results, photos and office animation */
+.hero h1 { font-size: clamp(36px, 3.75vw, 61px); text-wrap: initial }
+.hero .facts { grid-template-columns: .8fr 1fr 1.24fr }
+.facts span:last-child b { font-size: clamp(22px, 1.95vw, 32px); white-space: nowrap }
+.facts span:nth-child(2) { align-self: center }
+.facts .rate { white-space: nowrap; font-size: clamp(18px, 1.5vw, 24px) }
+#leader { font-size: clamp(46px, 6.6vw, 104px) }
+.switch { flex-wrap: wrap }
+.switch button { padding: 10px 12px }
+#growth { align-items: center }
+.history { display: flex; gap: 1%; margin-top: 22px; height: clamp(155px,14vw,220px) }
+.history button { flex: 1; display: flex; flex-direction: column; justify-content: end; gap: 8px; align-items: center; font-size: clamp(12px,1vw,15px); height: 100% }
+.history i { display: block; width: 82%; height: calc((100% - 32px) * var(--ratio)); background: #37373b; border-radius: 3px 3px 0 0 }
+.history [aria-pressed=true] i, .history button:hover i { background: var(--red) }
+#month-total { font-weight: 600; color: var(--red); margin-top: 10px }
+.clock { padding: clamp(22px,3vw,48px); background: white; border-left: 5px solid var(--red) }
+.clock strong { display: block; margin: 15px 0; color: var(--red); font-size: clamp(38px,4vw,70px); letter-spacing: -.03em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.clock small { margin: 15px 0; color: #56565b }
+#pause, #construction button { min-height: 44px; font-size: 15px; font-weight: 550; text-decoration: underline; text-underline-offset: 4px }
+#pause { color: var(--red) }
+#construction { text-align: center; margin-top: 14px }
+#construction svg { display: block; width: 100%; max-height: 300px }
+#construction button { color: white }
+#construction .car { transform: translateX(25px) }
+#audience img { aspect-ratio: 1.65; object-position: center }
+output { color: var(--red); min-height: 3em; font-size: 1.18em; overflow-wrap: anywhere }
+.photos { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(6px,1vw,16px); margin-top: 32px; grid-auto-rows: clamp(125px,12vw,200px); grid-auto-flow: dense }
+.photos a { display: block; overflow: hidden; background: var(--paper); grid-column: span 2 }
+.photos a:nth-child(1), .photos a:nth-child(5), .photos a:nth-child(8), .photos a:nth-child(10), .photos a:nth-child(11), .photos a:nth-child(12) { grid-row: span 2 }
+.photos img { width: 100%; height: 100%; object-fit: cover }
+.photos a:nth-child(4) img { object-position: center 38% }
+#viewer { background: var(--ink); color: white; width: fit-content; max-width: 96vw; max-height: 97dvh; padding: 0 }
+#viewer img { width: auto; max-width: 95vw; max-height: 75dvh; object-fit: contain; margin: auto }
+#viewer form button { background: #191a1de6; border-radius: 50% }
+#viewer div { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 10px; text-align: center; font-size: 14px }
+#viewer div button { min-width: 44px; height: 44px; font-size: 26px }
+@media (min-width: 861px) and (max-width: 1120px) {
+  .hero h1 { font-size: 3.65vw }
+  .facts span { padding-inline: 8px }
+  .facts .rate { font-size: 16px }
+  .facts span:last-child b { font-size: 19px }
+}
+@media (max-width: 860px) {
+  .hero h1 { font-size: clamp(31px, 8.15vw, 53px) }
+  .photos { grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: clamp(110px,22vw,170px) }
+  .photos a:last-child { grid-column: span 4 }
+}
+@media (max-width: 550px) {
+  .hero .facts { grid-template-columns: 1fr 1.4fr }
+  .hero .facts a { display: block }
+  .hero .facts span:last-child b { display: inline-block; font-size: 20px; margin-right: 5px }
+  .hero .facts span:last-child { font-size: 13px }
+  .hero .facts span:last-child a { display: flex; align-items: center; gap: 5px }
+  .switch button { font-size: 13px; padding: 12px 7px }
+  .history button { font-size: 11px }
+  .photos a:last-child { grid-column: span 4 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes build { from { opacity: 0; transform: translateY(-42px) } 75% { transform: translateY(3px) } to { opacity: 1; transform: translateY(0) } }
+  @keyframes drive { from { transform: translateX(-100px) } to { transform: translateX(25px) } }
+  @keyframes grow { from { transform: scaleY(0) } }
+  @keyframes fill { from { transform: scaleX(0) } }
+  @keyframes appear { from { opacity: 0; transform: translateY(12px) } }
+  #construction.play .part { animation: build .57s ease-out var(--delay) both }
+  #construction.play .route { animation: appear .5s ease 2.8s both }
+  #construction.play .car { animation: drive 1.2s ease-out 3s both }
+  .history.play i { transform-origin: bottom; animation: grow .84s cubic-bezier(.15,.7,.25,1) var(--delay) backwards }
+  .chart.play i::before { transform-origin: left; animation: fill 1s ease-out var(--delay) backwards }
+  .facts.play span, .flow.play li, .photos a.play { animation: appear .52s ease-out var(--delay) backwards }
+  .photos img { transition: transform .42s ease }
+  .photos a:is(:hover,:focus-visible) img { transform: scale(1.055) }
+}
+@media (prefers-reduced-motion: reduce) {
+  #construction button { display: none }
+}
+.chart li { --delay: 0ms }
+.chart li:nth-child(2) { --delay: 85ms }
+.chart li:nth-child(3) { --delay: 170ms }
+.chart li:nth-child(4) { --delay: 255ms }
+.chart li:nth-child(5) { --delay: 340ms }
+
+.facts .rate { margin-bottom: 0; text-decoration: none }
+.facts .rate small { color: var(--ink); margin-top: 6px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px }
+.photos a[href$="meeting-v2.webp"] { position: relative }
+.photos a[href$="meeting-v2.webp"]::after {
+  content: "ИИ-ретушь"; position: absolute; bottom: 8px; right: 8px;
+  color: white; background: #191a1de6; padding: 3px 7px; font-size: 13px;
+}
+@media (max-width: 860px) {
+  .photos a:nth-child(5) { grid-column: span 4; grid-row: span 2 }
+  .photos a:nth-child(12) { grid-row: span 1 }
+  .photos a:last-child { grid-column: span 2 }
 }

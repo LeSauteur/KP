@@ -16,16 +16,16 @@
 
   const one = selector => document.querySelector(selector);
   const all = selector => document.querySelectorAll(selector);
-  const content = window.DOMIAN_CONTENT;
+
   const heroes = {
-    b: "44,4 млн ₽ оборота у лидера за полгода.",
+    b: "84 млн ₽+ оборота у лидера за 11 месяцев.",
     c: "От личных сделок к своему агентству."
   };
   const variant = new URLSearchParams(location.search).get("hero");
   if (Object.hasOwn(heroes, variant)) {
     one("h1").textContent = heroes[variant];
     if (variant === "b") {
-      one(".lead").textContent = "Комиссионный оборот ведущего франшизного офиса за январь–июнь 2026 года до выплат и расходов. Изучите экономику своего агентства.";
+      one(".lead").textContent = "Комиссионный оборот ведущего франшизного офиса за январь–ноябрь 2026 года до выплат и расходов. Изучите экономику своего агентства.";
     }
   }
 
@@ -51,7 +51,7 @@
     });
     Object.keys(events).forEach(id => observer.observe(document.getElementById(id)));
   }
-  all('a[href="details/#system"]').forEach(a => a.onclick = () => track("system_details_click"));
+
   all("details").forEach(item => item.addEventListener("toggle", event => {
     if (item.open && event.oldState === "closed" && item.dataset.interacted) {
       track(item.closest("#questions") ? "faq_open" : "audience_select");
@@ -59,74 +59,147 @@
   }));
   all("summary").forEach(el => el.onclick = () => el.parentElement.dataset.interacted = "true");
 
-  if (content?.performance) {
-    const periods = all("[data-period]");
-    function show(period) {
-      const data = content.performance[period];
-      one("#period").textContent = data.caption;
-      one("#leader").textContent = data.leader;
-      const rows = data.items.map(item => {
-        const row = document.createElement("li");
-        const bar = document.createElement("i");
-        bar.style.setProperty("--width", item.value / data.items[0].value * 100 + "%");
-        row.append(bar, item.display);
-        return row;
-      });
-      one(".chart").replaceChildren(...rows);
-      periods.forEach(b => b.setAttribute("aria-pressed", b.dataset.period === period));
-    }
-    show("h1_2026");
-    one(".switch").hidden = false;
-    periods.forEach(b => b.onclick = () => {
-      if (b.getAttribute("aria-pressed") === "true") return;
-      show(b.dataset.period);
-      track("results_period_change");
+  // Only rounded figures are shipped to the landing page.
+  const rankings = {
+    nov_2026: ["январь–ноябрь 2026 года", [84, 63.9, 47, 45.4, 41.7]],
+    h1_2026: ["январь–июнь 2026 года", [44.4, 34.8, 17.5, 16.9, 14.9]],
+    year_2025: ["2025 год", [60.2, 56.5, 53.4, 34.5, 30.7]]
+  };
+  const periods = all("[data-period]");
+  one(".switch").hidden = false;
+  periods.forEach(button => button.onclick = () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    const period = button.dataset.period;
+    const [caption, values] = rankings[period];
+    const label = n => n.toLocaleString("ru-RU") + " млн ₽";
+    one("#period").textContent = "Комиссионный оборот за " + caption;
+    one("#leader").textContent = label(values[0]) + (period === "nov_2026" ? "+" : "");
+    one(".chart").replaceChildren(...values.map(value => {
+      const row = document.createElement("li");
+      const bar = document.createElement("i");
+      bar.style.setProperty("--width", Math.round(value / values[0] * 100) + "%");
+      row.append(bar, label(value));
+      return row;
+    }));
+    periods.forEach(b => b.setAttribute("aria-pressed", b === button));
+    track("results_period_change");
+  });
+
+  const months = all(".history button");
+  months.forEach(button => button.onclick = () => {
+    months.forEach(b => b.setAttribute("aria-pressed", b === button));
+    const label = button.getAttribute("aria-label");
+    one("#month-total").textContent = button === months[0] ? label : "Январь — " + label.toLowerCase();
+    track("growth_month_select");
+  });
+
+  for (const selector of [".history button", ".photos a", ".facts span", ".flow li"]) {
+    all(selector).forEach((item, index) => {
+      const order = selector === ".photos a" ? index % 3 : index;
+      item.style.setProperty("--delay", order * 85 + "ms");
     });
   }
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const replay = one("#construction button");
+  const scene = one("#construction");
+  function playScene() {
+    scene.classList.remove("play");
+    void scene.offsetWidth;
+    scene.classList.add("play");
+  }
+  replay.onclick = playScene;
+  replay.hidden = false;
+  if ("IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("play");
+        reveal.unobserve(entry.target);
+      }
+    }, { threshold: 0.18 });
+    all("#construction,.chart,.history,.photos a,.flow,.facts").forEach(node => reveal.observe(node));
+  }
 
-  const caseValue = content?.multiOfficeCases?.find(item => item.offices === 2)?.year2025;
-  if (caseValue) one(".case strong").textContent = caseValue;
-  const stories = (content?.stories || []).filter(item => item.name?.trim() && item.quote?.trim());
-  for (const story of stories.slice(0, 2)) {
-    const quote = document.createElement("blockquote");
-    quote.textContent = story.quote;
-    const credit = document.createElement("cite");
-    credit.textContent = [story.name, story.city, story.path].filter(Boolean).join(" · ");
-    quote.append(credit);
-    one("#audience > div").append(quote);
+  // Rounded network turnover per minute, January–November 2026 (334 calendar days).
+  const clock = one("#elapsed");
+  const pause = one("#pause");
+  let accumulated = 0;
+  let stopped = motion.matches;
+  let started = stopped || document.hidden ? null : performance.now();
+  let timer;
+  function showTime() {
+    const milliseconds = accumulated + (started === null ? 0 : performance.now() - started);
+    clock.textContent = "≈ " + Math.floor(milliseconds * 1533 / 60000).toLocaleString("ru-RU") + " ₽";
+  }
+  function updateClock() {
+    clearInterval(timer);
+    if (started !== null) accumulated += performance.now() - started;
+    started = stopped || document.hidden ? null : performance.now();
+    pause.textContent = stopped ? "Запустить счётчик" : "Приостановить счётчик";
+    if (started !== null) timer = setInterval(showTime, 250);
+    if (stopped && accumulated === 0) clock.textContent = "≈ 1 533 ₽/мин";
+    else showTime();
+  }
+  pause.hidden = false;
+  pause.onclick = () => { stopped = !stopped; updateClock(); };
+  document.addEventListener("visibilitychange", updateClock);
+  motion.addEventListener("change", () => { stopped = motion.matches; updateClock(); });
+  updateClock();
+
+  const viewer = one("#viewer");
+  const photos = Array.from(all(".photos a"));
+  let current = 0;
+  function select(index) {
+    current = (index + photos.length) % photos.length;
+    const img = photos[current].querySelector("img");
+    one("#viewer img").src = img.src;
+    one("#viewer img").alt = img.alt;
+    one("#viewer span").textContent = (current + 1) + " / " + photos.length + " · " + img.alt;
+  }
+  if (viewer.showModal) {
+    photos.forEach((a, i) => a.onclick = event => {
+      event.preventDefault();
+      select(i);
+      viewer.showModal();
+      track("photo_open");
+    });
+    one("#viewer div button:first-child").onclick = () => select(current - 1);
+    one("#viewer div button:last-child").onclick = () => select(current + 1);
+    viewer.onkeydown = event => {
+      if (event.key === "ArrowRight") select(current + 1);
+      if (event.key === "ArrowLeft") select(current - 1);
+    };
+    let startX;
+    viewer.ontouchstart = event => { startX = event.touches[0].clientX; };
+    viewer.ontouchend = event => {
+      const dx = event.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 60) select(current - Math.sign(dx));
+    };
   }
 
   const volume = one("#volume");
   const result = one("output");
-  // Read the visible schedule so the table and calculator share the same rates.
-  const tiers = Array.from(all("#rates tr"), row => ({
-    row,
-    minimum: Math.round(Number(row.dataset.min) * 100),
-    label: row.cells[1].textContent,
-    tenths: Math.round(parseFloat(row.cells[1].textContent.replace(",", ".")) * 10)
-  })).reverse();
-  const hint = result.textContent;
+  // Minimum in kopecks, rate in tenths of a percent. Apply to the entire turnover.
+  const tiers = [[500000000, 20], [300000001, 25], [200000001, 30], [100000001, 35], [0, 40]];
   const rubles = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
   one("#calculator").hidden = false;
   volume.addEventListener("change", () => track("economics_interaction"));
   volume.oninput = () => {
     const input = volume.value.trim().replace(/[ \u00a0\u202f]/g, "").replace(",", ".");
-    tiers.forEach(tier => tier.row.classList.remove("selected"));
     if (!input) {
-      result.textContent = hint;
+      result.textContent = "";
     } else if (!/^\d{1,12}(\.\d{1,2})?$/.test(input)) {
       result.textContent = "Введите неотрицательную сумму до 12 цифр и не более двух знаков после запятой.";
     } else {
       const kopecks = Math.round(Number(input) * 100);
-      const tier = tiers.find(item => kopecks >= item.minimum);
-      tier.row.classList.add("selected");
-      const fee = Math.round(kopecks * tier.tenths / 1000) / 100;
-      result.textContent = "Роялти " + tier.label + " — " + rubles.format(fee) + " ₽";
+      const [, tenths] = tiers.find(([minimum]) => kopecks >= minimum);
+      const fee = Math.round(kopecks * tenths / 1000) / 100;
+      result.textContent = "Роялти " + rubles.format(tenths / 10) + "% — " + rubles.format(fee) + " ₽";
     }
   };
 
-  const dialog = one("dialog");
-  const phone = content?.contacts?.phone || one(".call span").textContent;
+  const dialog = one("#request");
+  const phone = one(".call span").textContent;
   const dial = phone.replace(/[^+\d]/g, "");
   all(".call").forEach(link => {
     if (/^\+7\d{10}$/.test(dial)) {
@@ -164,7 +237,7 @@
 
   all("[data-copy]").forEach(button => button.onclick = async () => {
     const number = button.dataset.copy === "number";
-    const text = number ? one("dialog .call span").textContent : message.value.trim();
+    const text = number ? one("#request .call span").textContent : message.value.trim();
     if (!text) {
       status.textContent = "Введите текст запроса.";
       return;
@@ -176,7 +249,7 @@
     } catch {
       if (number) {
         const range = document.createRange();
-        range.selectNodeContents(one("dialog .call span"));
+        range.selectNodeContents(one("#request .call span"));
         window.getSelection().removeAllRanges();
         window.getSelection().addRange(range);
       } else {

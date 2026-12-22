@@ -9,7 +9,7 @@ const failures = [];
 async function ready(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all([...document.images].map(img => {
+    await Promise.all([...document.images].filter(img=>img.hasAttribute("src")).map(img => {
       img.loading = "eager";
       return img.decode();
     }));
@@ -52,23 +52,42 @@ async function run(browser) {
     }
     const body = await el("body").textContent();
     assert(!body.includes("7%"));
-    for (const str of ["40%","30%","5 000 000 ₽","Максимальный размер роялти — 4%","Роялти всего 2%*","87,2 млн ₽","44,4 млн ₽"]) assert(body.includes(str),str);
+    for (const str of ["40%","30%","5 000 000 ₽","Максимальный размер роялти — 4%","Роялти 2%*","87,2 млн ₽","84 млн ₽+"]) assert(body.includes(str),str);
     assert.equal(await el(".shares b").allTextContents().then(x=>x.join("/")),"40%/30%/30%");
+    assert.equal(await el("table,#rates").count(),0);
+    assert(!body.includes("3,5%") && !body.includes("2,5%") && !body.includes("100 000 ₽"));
+    assert.equal(await el(".history button").count(),11);
+    assert.equal(await el(".photos a").count(),15);
+    assert.equal(await el("a[href^='details/']").count(),0);
     await shot("hero");
     await el(".hero .link").click();
     await shot("figures");
-    for (const [key,values] of [["year_2025","60,2 56,5 53,4 34,5 30,7"],["h1_2026","44,4 34,8 17,5 16,9 14,9"]]) {
+    for (const [key,values] of [["year_2025","60,2 56,5 53,4 34,5 30,7"],["h1_2026","44,4 34,8 17,5 16,9 14,9"],["nov_2026","84 63,9 47 45,4 41,7"]]) {
       await el("[data-period="+key+"]").click();
       assert.deepEqual(await el(".chart li").allTextContents(),values.split(" ").map(x=>x+" млн ₽"));
       assert((await el("#period").innerText()).includes(key.slice(-4)));
       await check();
     }
+    await el(".history button").first().click();
+    assert((await el("#month-total").innerText()).includes("3,3 млн"));
+    await el(".history button").last().click();
+    assert((await el("#month-total").innerText()).includes("84 млн"));
+    await el("#growth").evaluate(e=>e.scrollIntoView());
+    await shot("growth");
+    await el("#pause").click();
+    await page.waitForTimeout(330);
+    await el("#pause").click();
+    const stopped = await el("#elapsed").innerText();
+    await page.waitForTimeout(280);
+    assert.equal(await el("#elapsed").innerText(),stopped);
+    assert(!stopped.includes("/мин"));
     for (const [value,result] of [["0","0 ₽"],["500000","4% — 20 000"],["500001","4% — 20 000,04"],
       ["1000000","4% — 40 000"],["1000001","3,5% — 35 000,04"],
       ["2000000","3,5% — 70 000"],["2000001","3% — 60 000,03"],
       ["3000000","3% — 90 000"],["3000001","2,5% — 75 000,03"],
-      ["4999999","2,5% — 124 999,98"],["4999999,99","2,5% — 125 000"],["5000001","2% — 100 000,02"],["5 000 000","2% — 100 000"],["7000000","140 000"],["-1","неотрицательную"],["","Введите сумму"]]) {
+      ["4999999","2,5% — 124 999,98"],["4999999,99","2,5% — 125 000"],["5000001","2% — 100 000,02"],["5 000 000","2% — 100 000"],["7000000","140 000"],["-1","неотрицательную"],["",""]]) {
       await el("#volume").fill(value);
+      if (!value) assert.equal(await el("output").innerText(),"");
       assert((await el("output").innerText()).replace(/\s/g," ").includes(result),value);
     }
     if (w===1440 && scale===1 && process.env.SHOTS) {
@@ -94,7 +113,7 @@ async function run(browser) {
     await page.evaluate(()=>window.scrollTo(0,0));
     for (const button of await el(":is([data-tour],[data-request]):visible").all()) {
       await button.click();
-      await el("dialog").waitFor();
+      await el("#request").waitFor();
       await check();
       if (await button.evaluate(e=>!!e.closest(".hero"))) {
         await shot("contact");
@@ -111,7 +130,20 @@ async function run(browser) {
     assert(await el(".call").evaluateAll(links=>links.every(a=>a.href==="tel:+78633000004" && a.textContent.includes("Позвонить"))));
     assert(await page.evaluate(()=>events.every(e=>/^[a-z_]+$/.test(e)&&!e.includes("success"))));
     await el("#support .link").click();
-    await page.waitForURL(home+"details/#system");
+    await page.waitForURL(home+"#gallery");
+    await shot("gallery");
+    await el(".photos a").first().click();
+    await el("#viewer").waitFor();
+    await page.keyboard.press("ArrowLeft");
+    assert((await el("#viewer span").innerText()).startsWith("15 /"));
+    await page.keyboard.press("ArrowRight");
+    assert((await el("#viewer span").innerText()).startsWith("1 /"));
+    await page.keyboard.press("Escape");
+    assert(await el(".photos a").first().evaluate(e=>e===document.activeElement));
+    await el("#budget").evaluate(e=>e.scrollIntoView());
+    await el("#construction").evaluate(e=>e.scrollIntoView({block:"center"}));
+    await shot("office");
+    await page.goto(home+"details/#system");
     await el("#system-steps [data-i]").first().waitFor({state:"attached"});
     assert.equal(await el("#system-steps [data-i]").count(),8);
     await page.close();
@@ -127,7 +159,21 @@ async function run(browser) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.close();
   }
-  const page = await browser.newPage();
+  const page = await browser.newPage({reducedMotion:"no-preference",viewport:{width:1366,height:768}});
+  await page.goto(home);
+  await ready(page);
+  await page.locator("#construction").scrollIntoViewIfNeeded();
+  await page.locator("#construction.play").waitFor();
+  await page.locator("#construction button").click();
+  assert(await page.locator("#construction").evaluate(e=>e.getAnimations({subtree:true}).length>=10));
+  await page.waitForTimeout(4300);
+  assert(await page.locator("#construction .part").evaluateAll(parts=>parts.every(x=>getComputedStyle(x).opacity==="1")));
+  await page.locator(".history").scrollIntoViewIfNeeded();
+  await page.locator(".history.play").waitFor();
+  await page.waitForTimeout(1900);
+  const bars = await page.locator(".history i").evaluateAll(nodes=>nodes.map(i=>i.getBoundingClientRect().height));
+  assert(bars.every((v,i)=>v>0 && (!i||v>bars[i-1])));
+  assert((await page.locator("#elapsed").innerText()).includes("₽"));
   await page.goto(home+"start/?hero=b#system");
   await page.waitForURL(home+"details/?hero=b#system");
   assert.deepEqual(failures,[]);
