@@ -18,7 +18,7 @@
   const all = selector => document.querySelectorAll(selector);
 
   const heroes = {
-    b: "84 млн ₽+ оборота у лидера за 11 месяцев.",
+    b: "Более 84 млн ₽ оборота у лидера за 11 месяцев.",
     c: "От личных сделок к своему агентству."
   };
   const variant = new URLSearchParams(location.search).get("hero");
@@ -73,7 +73,7 @@
     const [caption, values] = rankings[period];
     const label = n => n.toLocaleString("ru-RU") + " млн ₽";
     one("#period").textContent = "Комиссионный оборот за " + caption;
-    one("#leader").textContent = label(values[0]) + (period === "nov_2026" ? "+" : "");
+    one("#leader").textContent = (period === "nov_2026" ? "Более " : "") + label(values[0]);
     one(".chart").replaceChildren(...values.map(value => {
       const row = document.createElement("li");
       const bar = document.createElement("i");
@@ -85,30 +85,13 @@
     track("results_period_change");
   });
 
-  const months = all(".history button");
-  months.forEach(button => button.onclick = () => {
-    months.forEach(b => b.setAttribute("aria-pressed", b === button));
-    const label = button.getAttribute("aria-label");
-    one("#month-total").textContent = button === months[0] ? label : "Январь — " + label.toLowerCase();
-    track("growth_month_select");
-  });
-
-  for (const selector of [".history button", ".photos a", ".facts span", ".flow li"]) {
+  for (const selector of [".photos a", ".facts span", ".flow li"]) {
     all(selector).forEach((item, index) => {
       const order = selector === ".photos a" ? index % 3 : index;
       item.style.setProperty("--delay", order * 85 + "ms");
     });
   }
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const replay = one("#construction button");
-  const scene = one("#construction");
-  function playScene() {
-    scene.classList.remove("play");
-    void scene.offsetWidth;
-    scene.classList.add("play");
-  }
-  replay.onclick = playScene;
-  replay.hidden = false;
   if ("IntersectionObserver" in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -117,7 +100,7 @@
         reveal.unobserve(entry.target);
       }
     }, { threshold: 0.18 });
-    all("#construction,.chart,.history,.photos a,.flow,.facts").forEach(node => reveal.observe(node));
+    all(".chart,.photos a,.flow,.facts").forEach(node => reveal.observe(node));
   }
 
   // Rounded network turnover per minute, January–November 2026 (334 calendar days).
@@ -148,6 +131,20 @@
 
   const viewer = one("#viewer");
   const photos = Array.from(all(".photos a"));
+  const more = one("#more");
+  more.hidden = false;
+  function expandPhotos(open) {
+    photos.slice(6).forEach(photo => { photo.hidden = !open; });
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open ? "Свернуть фото ↑" : "Ещё 6 фото ↓";
+  }
+  expandPhotos(false);
+  more.onclick = () => {
+    const open = more.getAttribute("aria-expanded") !== "true";
+    expandPhotos(open);
+    if (open) photos[6].focus({preventScroll:true});
+    else one("#gallery").scrollIntoView();
+  };
   let current = 0;
   function select(index) {
     current = (index + photos.length) % photos.length;
