@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/start.css?v=20261222d">
+  <link rel="stylesheet" href="assets/css/start.css?v=20261222e">
   <script defer src="assets/js/office.js"></script>
   <script src="assets/js/start.js?v=20261222d" defer></script>
 </head>
@@ -35,8 +35,12 @@
   <section class="wrap hero">
     <div>
       <p class="label">Франшиза агентства недвижимости</p>
-      <h1>Большие сделки.<br>Собственная команда.<em>Ваш бизнес.</em></h1>
-      <p class="lead">Откройте агентство в сети Dомиан. С 2008 года мы развиваем бизнес в недвижимости. Поможем собрать команду и наладить продажи.</p>
+      <h1>Большие сделки<br>Собственная команда<em>Ваш бизнес</em></h1>
+      <p class="lead">
+        <span>Откройте агентство в сети Dомиан.</span>
+        <span>С 2008 года мы развиваем бизнес в недвижимости.</span>
+        <span>Поможем собрать команду и наладить продажи.</span>
+      </p>
       <a class="btn " href="#contact" data-request>Получить расчёт для моего города</a>
       <a class="link" href="#figures">Посмотреть результаты офисов ↓</a>
     </div>
@@ -137,14 +141,13 @@
           <div class="shares"><span><b>40%</b> агенту</span><span><b>30%</b> собственнику офиса</span><span><b>30%</b> центральному офису</span></div>
         </div>
         <div class="calc">
-          <h3>Сколько составит роялти?</h3>
+          <h3 aria-describedby="royalty">Сколько составит роялти?<sup>*</sup></h3>
           <p>Укажите комиссию со всех сделок офиса за месяц.</p>
           <div hidden id="calculator">
             <label for="volume">Оборот за месяц, ₽</label>
             <input id="volume" inputmode="decimal" maxlength="18" placeholder="0" autocomplete="off">
             <output for="volume"></output>
           </div>
-          <a class="link" href="#royalty">Условия роялти ↓</a>
         </div>
       </div>
     </div>
@@ -198,6 +201,7 @@
       <h2>Где будет работать ваша команда?</h2>
       <p>Загляните в офисы сети. Посмотрите, как устроены переговорные, рабочие места агентов и зоны встречи клиентов.</p>
       <div class="photos" id="office-photos">
+        <a href="assets/images/office-shakhty-facade.webp"><img src="assets/images/office-shakhty-facade.webp" loading="lazy" decoding="async" alt="Фасад офиса Dомиан в Шахтах, ул. Маяковского, 18А"></a>
         <a href="assets/images/office-shakhty-interior.webp"><img src="assets/images/office-shakhty-interior.webp" loading="lazy" decoding="async" alt="Холл офиса в Шахтах"></a>
         <a href="assets/images/office-shakhty-waiting-area.webp"><img src="assets/images/office-shakhty-waiting-area.webp" loading="lazy" decoding="async" alt="Зона ожидания в Шахтах"></a>
         <a href="assets/images/start/guide-960.webp"><img src="assets/images/start/guide-960.webp" loading="lazy" decoding="async" alt="Переговорная с экраном для презентаций"></a>
@@ -205,10 +209,9 @@
         <a href="assets/images/start/reasons-2-960.webp"><img src="assets/images/start/reasons-2-960.webp" loading="lazy" decoding="async" alt="Кабинет для консультаций"></a>
         <a href="assets/images/start/wall-02-960.webp"><img src="assets/images/start/wall-02-960.webp" loading="lazy" decoding="async" alt="Место для ожидания встречи"></a>
         <a href="assets/images/office-shakhty-staircase.webp"><img src="assets/images/office-shakhty-staircase.webp" loading="lazy" decoding="async" alt="Фотографии команды на лестнице в Шахтах"></a>
-        <a href="assets/images/start/reasons-1-960.webp"><img src="assets/images/start/reasons-1-960.webp" loading="lazy" decoding="async" alt="Зона приёма посетителей"></a>
+        <a href="assets/images/start/reception-table.webp"><img src="assets/images/start/reception-table.webp" loading="lazy" decoding="async" alt="Зона приёма посетителей"></a>
         <a href="assets/images/start/wall-08-960.webp"><img src="assets/images/start/wall-08-960.webp" loading="lazy" decoding="async" alt="Место встречи с клиентами"></a>
         <a href="assets/images/start/tile-1-960.webp"><img src="assets/images/start/tile-1-960.webp" loading="lazy" decoding="async" alt="Рабочий зал агентства"></a>
-        <a href="assets/images/start/step-2-960.webp"><img src="assets/images/start/step-2-960.webp" loading="lazy" decoding="async" alt="Зона отдыха у стеклянной перегородки"></a>
         <a href="assets/images/start/wall-06-960.webp"><img src="assets/images/start/wall-06-960.webp" loading="lazy" decoding="async" alt="Рабочие столы команды"></a>
       </div>
       <button id="more" class="link" hidden aria-controls="office-photos" aria-expanded="false">Ещё 6 фото ↓</button>
@@ -272,7 +275,7 @@
   </section>
 </main>
 <footer class="wrap">
-  <p id="royalty" tabindex="-1">* При комиссионном обороте офиса от 5 000 000 ₽ в месяц. Максимальный размер роялти — 4% от комиссионного оборота офиса.</p>
+  <p id="royalty" tabindex="-1"><sup>*</sup> При комиссионном обороте офиса от 5 000 000 ₽ в месяц. Максимальный размер роялти — 4% от комиссионного оборота офиса.</p>
   <nav aria-label="Подробнее"><a href="#top">© Dомиан ↑</a><a href="#support">Система</a><a href="#gallery">Фото офисов</a><a href="#budget">Условия</a><a href="#questions">Вопросы</a></nav>
 </footer>
 <dialog id="viewer" aria-label="Фотографии Dомиан">
